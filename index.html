@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Tools Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-slate-900 text-slate-300 font-sans min-h-screen flex">
+
+    <!-- Sidebar Navigation -->
+    <nav class="w-64 bg-slate-950 border-r border-slate-800 flex flex-col h-screen sticky top-0 shrink-0 shadow-2xl">
+        <div class="p-6 border-b border-slate-800">
+            <h1 class="text-2xl font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-user-secret text-blue-500"></i> Toolkit
+            </h1>
+        </div>
+        
+        <div class="flex-grow p-4 flex flex-col gap-2">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Available Tools</div>
+            
+            <button data-target="dashboardPanel" class="nav-btn w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg bg-blue-600/10 text-blue-400 border border-blue-600/20 transition-all">
+                <i class="fa-solid fa-border-all w-5"></i> All Tools
+            </button>
+            
+            <button data-target="sandboxPanel" class="nav-btn w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg hover:bg-slate-800 text-slate-400 transition-all">
+                <i class="fa-solid fa-shield-halved w-5 text-emerald-500"></i> Sandbox
+            </button>
+            
+            <button data-target="archivePanel" class="nav-btn w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg hover:bg-slate-800 text-slate-400 transition-all">
+                <i class="fa-solid fa-unlock-keyhole w-5 text-blue-500"></i> Unblocker
+            </button>
+
+            <div class="mt-4 mb-2 border-t border-slate-800"></div>
+
+            <button data-target="settingsPanel" class="nav-btn w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg hover:bg-slate-800 text-slate-400 transition-all">
+                <i class="fa-solid fa-gear w-5 text-slate-400"></i> Settings & Stealth
+            </button>
+            
+            <button data-target="infoPanel" class="nav-btn w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg hover:bg-slate-800 text-slate-400 transition-all">
+                <i class="fa-solid fa-circle-info w-5 text-indigo-400"></i> Info & Disclaimer
+            </button>
+        </div>
+        
+        <div class="p-4 border-t border-slate-800 text-xs text-slate-500 text-center">
+            v3.1 • Info Updated
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow p-8 overflow-y-auto h-screen relative">
+        
+        <!-- Header -->
+        <header class="mb-10">
+            <h2 id="pageTitle" class="text-3xl font-bold text-white">Dashboard Overview</h2>
+            <p class="text-slate-400 mt-1">Select a tool to begin.</p>
+        </header>
+
+        <!-- Tool Panels Container -->
+        <div id="toolContainer" class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+
+            <!-- ========================================== -->
+            <!-- TOOL 1: Safe-Click Sandbox                 -->
+            <!-- ========================================== -->
+            <section id="sandboxPanel" class="tool-panel bg-slate-800 rounded-xl border border-slate-700 shadow-2xl overflow-hidden flex flex-col">
+                <div class="bg-slate-800/50 p-6 border-b border-slate-700">
+                    <h2 class="text-xl font-bold text-white flex items-center">
+                        <i class="fa-solid fa-shield-halved text-emerald-500 mr-3"></i> 
+                        Safe-Click Sandbox
+                    </h2>
+                    <p class="text-sm text-slate-400 mt-2">Open suspicious links in a restricted, isolated view. Prevents popups and scripts.</p>
+                </div>
+                
+                <div class="p-6 flex-grow flex flex-col gap-4">
+                    <form id="sandboxForm" class="flex flex-col gap-4">
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                                <i class="fa-solid fa-link text-slate-500"></i>
+                            </div>
+                            <input type="url" id="safeUrlInput" class="bg-slate-950 border border-slate-600 text-white text-sm rounded-lg focus:ring-emerald-500 focus:border-emerald-500 block w-full pl-10 p-3" placeholder="https://wikipedia.org" required>
+                        </div>
+
+                        <div>
+                            <label class="block mb-2 text-xs font-medium text-slate-400 uppercase tracking-wider">Proxy Engine Mode</label>
+                            <select id="sandboxEngine" class="bg-slate-950 border border-slate-600 text-white text-sm rounded-lg focus:ring-emerald-500 focus:border-emerald-500 block w-full p-3">
+                                <option value="cors" selected>Advanced JS Injector (Smart Timeouts, Asset Rewriter)</option>
+                                <option value="google">Google Translate Proxy (Reliable X-Frame Bypass)</option>
+                                <option value="archive">Archive Live Proxy (Routes via Wayback Machine)</option>
+                                <option value="native">Native Iframe (High Security, Fails on major sites)</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="w-full text-white bg-emerald-600 hover:bg-emerald-700 focus:ring-4 focus:ring-emerald-900 font-medium rounded-lg text-sm px-5 py-3 transition-colors flex justify-center items-center gap-2 shadow-lg">
+                            <i class="fa-solid fa-bolt"></i> Launch Secure Session
+                        </button>
+                    </form>
+
+                    <!-- Sandbox Display -->
+                    <div id="sandboxContainer" class="hidden flex-col gap-2 mt-4 transition-all">
+                        <div id="terminal" class="bg-slate-950 p-4 rounded-lg font-mono text-xs text-emerald-400 h-48 overflow-y-auto border border-slate-700 shadow-inner"></div>
+                        
+                        <div id="iframeWrapper" class="hidden relative w-full h-[500px] bg-white rounded-lg border border-slate-600 overflow-hidden flex flex-col shadow-2xl">
+                            <div class="w-full bg-slate-200 text-slate-800 text-xs py-1.5 px-3 flex justify-between items-center border-b border-slate-300 z-10 shadow-sm shrink-0">
+                                <span class="font-semibold"><i class="fa-solid fa-lock text-emerald-600 mr-1"></i> Sandbox Active: <span id="activeEngineText" class="text-blue-600 font-mono"></span></span>
+                                <button id="closeSandboxBtn" class="text-red-600 hover:text-white hover:bg-red-500 px-2 py-1 bg-slate-300 rounded transition-colors font-bold"><i class="fa-solid fa-xmark"></i> Close</button>
+                            </div>
+                            <iframe id="sandboxFrame" class="w-full flex-grow bg-slate-50" sandbox="allow-same-origin allow-scripts allow-forms" src=""></iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TOOL 2: Archiver / Unblocker               -->
+            <!-- ========================================== -->
+            <section id="archivePanel" class="tool-panel bg-slate-800 rounded-xl border border-slate-700 shadow-2xl overflow-hidden flex flex-col">
+                <div class="bg-slate-800/50 p-6 border-b border-slate-700">
+                    <h2 class="text-xl font-bold text-white flex items-center">
+                        <i class="fa-solid fa-unlock-keyhole text-blue-500 mr-3"></i> 
+                        Paywall & Block Bypass
+                    </h2>
+                    <p class="text-sm text-slate-400 mt-2">Generate proxy and archive links to bypass school/work filters and paywalls.</p>
+                </div>
+                
+                <div class="p-6 flex-grow flex flex-col gap-4">
+                    <form id="archiveForm" class="flex flex-col gap-4">
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                                <i class="fa-solid fa-globe text-slate-500"></i>
+                            </div>
+                            <input type="url" id="archiveUrlInput" class="bg-slate-950 border border-slate-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-3" placeholder="https://blocked-news-site.com/article" required>
+                        </div>
+
+                        <div>
+                            <label class="block mb-2 text-sm font-medium text-slate-400">Select Bypass Method:</label>
+                            <select id="bypassMethod" class="bg-slate-950 border border-slate-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3">
+                                <option value="wayback">The Wayback Machine (Best for blocks)</option>
+                                <option value="archiveToday">Archive.today (Best for paywalls)</option>
+                                <option value="googleCache">Google Translate Proxy (Best for speed)</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="w-full text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-900 font-medium rounded-lg text-sm px-5 py-3 transition-colors flex justify-center items-center gap-2 shadow-lg">
+                            <i class="fa-solid fa-magic"></i> Generate Unblocked Link
+                        </button>
+                    </form>
+
+                    <!-- Result Output -->
+                    <div id="archiveResult" class="hidden mt-4 bg-slate-950 border border-slate-700 rounded-lg p-4">
+                        <p class="text-sm text-slate-400 mb-2">Generated Link:</p>
+                        <div class="flex items-center gap-2">
+                            <input type="text" id="generatedLink" class="bg-slate-900 border border-slate-700 text-emerald-400 text-sm rounded block w-full p-2.5 font-mono" readonly>
+                            <button id="copyLinkBtn" class="bg-slate-700 hover:bg-slate-600 text-white p-2.5 rounded transition-colors" title="Copy to clipboard">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                            <a id="openLinkBtn" href="#" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white p-2.5 rounded transition-colors" title="Open in new tab">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                        <p id="copyToast" class="text-emerald-500 text-xs mt-2 hidden transition-opacity">
+                            <i class="fa-solid fa-check mr-1"></i> Link copied to clipboard!
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TOOL 3: Settings & Stealth                 -->
+            <!-- ========================================== -->
+            <section id="settingsPanel" class="tool-panel bg-slate-800 rounded-xl border border-slate-700 shadow-2xl overflow-hidden flex flex-col hidden">
+                <div class="bg-slate-800/50 p-6 border-b border-slate-700">
+                    <h2 class="text-xl font-bold text-white flex items-center">
+                        <i class="fa-solid fa-user-ninja text-purple-500 mr-3"></i> 
+                        Settings & Stealth Operations
+                    </h2>
+                    <p class="text-sm text-slate-400 mt-2">Configure how the dashboard operates and manage your privacy footprint.</p>
+                </div>
+                
+                <div class="p-6 flex-grow flex flex-col gap-6">
+                    
+                    <!-- Cloaking Setting -->
+                    <div class="bg-slate-900 border border-slate-700 p-5 rounded-lg flex flex-col gap-3 shadow-inner">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <h3 class="text-white font-medium flex items-center gap-2">
+                                    <i class="fa-solid fa-ghost text-purple-400"></i> About:Blank Cloaking
+                                </h3>
+                                <p class="text-xs text-slate-400 mt-1 max-w-sm">Launches this entire dashboard inside a hidden `about:blank` popup. This hides the URL from your browser history and bypasses basic screen monitoring.</p>
+                            </div>
+                            <button id="launchCloakBtn" class="bg-purple-600 hover:bg-purple-700 text-white text-sm px-4 py-2 rounded-lg font-medium transition-colors whitespace-nowrap shadow-md">
+                                Launch Cloak
+                            </button>
+                        </div>
+                        <div class="text-[10px] text-yellow-500 bg-yellow-900/20 p-2 rounded border border-yellow-700/50 mt-2">
+                            <i class="fa-solid fa-triangle-exclamation mr-1"></i> You must allow pop-ups for this site in your browser for the cloak to work.
+                        </div>
+                    </div>
+
+                    <!-- General Info -->
+                    <div class="bg-slate-900 border border-slate-700 p-5 rounded-lg flex flex-col gap-3 shadow-inner">
+                        <h3 class="text-white font-medium flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info text-blue-400"></i> Advanced Proxy Architecture
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-1">The <b>Advanced JS Injector</b> uses a waterfall sequence of CORS relays. It features smart timeouts to prevent infinite loading, intercepting the HTML payload, building an isolated DOM, and dynamically resolving all relative CSS/JS paths to absolute routes before rendering.</p>
+                    </div>
+
+                </div>
+            </section>
+            
+            <!-- ========================================== -->
+            <!-- TOOL 4: Info & Disclaimer                  -->
+            <!-- ========================================== -->
+            <section id="infoPanel" class="tool-panel bg-slate-800 rounded-xl border border-slate-700 shadow-2xl overflow-hidden flex flex-col hidden">
+                <div class="bg-slate-800/50 p-6 border-b border-slate-700">
+                    <h2 class="text-xl font-bold text-white flex items-center">
+                        <i class="fa-solid fa-circle-info text-indigo-400 mr-3"></i> 
+                        Project Info & Disclaimer
+                    </h2>
+                    <p class="text-sm text-slate-400 mt-2">Information about this toolkit and terms of use.</p>
+                </div>
+                
+                <div class="p-6 flex-grow flex flex-col gap-6">
+                    <div class="bg-slate-900 border border-slate-700 p-5 rounded-lg flex flex-col gap-3 shadow-inner">
+                        <h3 class="text-white font-medium flex items-center gap-2">
+                            <i class="fa-solid fa-code text-blue-400"></i> About This Project
+                        </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">This Privacy Toolkit was created to provide a safe, client-side environment for analyzing suspicious links, bypassing intrusive network filters, and reading paywalled content. Everything runs entirely within your local browser for maximum privacy.</p>
+                    </div>
+
+                    <!-- Disclaimer Section -->
+                    <div class="mt-auto bg-slate-900 border border-slate-700 p-5 rounded-lg flex flex-col gap-3 shadow-inner border-l-4 border-l-indigo-500">
+                        <h3 class="text-white font-medium flex items-center gap-2">
+                            <i class="fa-solid fa-handshake-angle text-indigo-400"></i> Acknowledgments & Disclaimer
+                        </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            <b>Creation:</b> This toolkit was collaboratively developed and coded by the user alongside an AI assistant. <br><br>
+                            <b>Agreement:</b> By using this tool, you acknowledge that it is provided "as is" without any warranties. You agree to use it responsibly and at your own risk. The creators are not responsible for how you use the generated links, proxies, or sandboxes. <br><br>
+                            <span class="text-indigo-300 font-semibold">Vibe Check:</span> No hate. This project was built for educational purposes, privacy protection, and to help people access information safely. Please keep it positive!
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Load Modular Scripts -->
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/sandbox.js"></script>
+    <script src="assets/js/archive.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/* Custom scrollbar for terminal/iframe/main areas */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* Tool Panel Transitions */
+.tool-panel {
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
